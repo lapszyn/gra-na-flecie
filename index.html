@@ -205,7 +205,9 @@ var NAM=['kciuk (tył)','lewa wsk.','lewa śr.','lewa serd.','prawa wsk.','prawa
 var FING={C:'11111111',D:'11111110',E:'11111100',F:'11111011',G:'11110000',A:'11100000',B:'11000000',C2:'10100000',D2:'00100000',E2:'h1111100',F2:'h1111011'};
 var FREQ={C:523.25,D:587.33,E:659.26,F:698.46,G:783.99,A:880,B:987.77,C2:1046.5,D2:1174.66,E2:1318.51,F2:1396.91};
 var Y8=[8,25,38,51,76,89,102,115];
-function dn(n){return n.replace('2',"'").replace(/^B/,'H');}
+function dn(n){return n.replace('2',"'").replace('0',',').replace(/^B/,'H');}
+var RALT={B0:'D'};
+function rn(n){return INST==='flet'&&RALT[n]?RALT[n]:n;}
 var INSTR={
  flet:{name:'Flet sopranowy',sub:'Flet sopranowy C: zagraj dźwięk, a melodia pójdzie dalej',fmin:380,fmax:1500,fft:2048,att:false,hold:120,stab:150,div:1},
  gitara:{name:'Gitara klasyczna',sub:'Gitara klasyczna (strój E A D G H E): zagraj dźwięk, a melodia pójdzie dalej',fmin:95,fmax:520,fft:4096,att:true,hold:90,stab:120,div:4}
@@ -215,7 +217,7 @@ var GNAM=['E','A','D','G','H','E'],GOPEN=[40,45,50,55,59,64];
 var BASEM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function wmidi(n){var m=/^([A-G])([#b])?(\d)?$/.exec(n);if(!m)return null;return 60+BASEM[m[1]]+(m[2]==='#'?1:(m[2]==='b'?-1:0))+(m[3]?12*(+m[3]-1):0);}
 function gmidi(n){var w=wmidi(n);return w===null?null:w-12;}
-function tf(n){if(INST==='gitara'){var g=gmidi(n);return g===null?0:440*Math.pow(2,(g-69)/12);}return FREQ[n];}
+function tf(n){if(INST==='gitara'){var g=gmidi(n);return g===null?0:440*Math.pow(2,(g-69)/12);}return FREQ[rn(n)];}
 var GPC={};
 function gpos(n){
   if(GPC[n])return GPC[n];
@@ -244,7 +246,7 @@ function guitarSVG(n,s){
   for(i=0;i<6;i++)h+='<text x="'+(X0+i*DX)+'" y="'+(Y0+ROWS*DY+17)+'" text-anchor="middle" font-size="10" font-weight="'+(i===si?800:500)+'" fill="'+(i===si?'#fff':'#8FAEA6')+'">'+GNAM[i]+'</text>';
   return h+'</svg>';
 }
-function fing(n,s){return INST==='gitara'?guitarSVG(n,s*0.95):fluteSVG(n,s);}
+function fing(n,s){n=rn(n);return INST==='gitara'?guitarSVG(n,s*0.95):fluteSVG(n,s);}
 function guitarDesc(n){var g=gpos(n),f=g[1];return 'struna '+(6-g[0])+' ('+GNAM[g[0]]+') · '+(f===0?'pusta, bez palca':(f<=4?'próg '+f+' · palec '+f:'próg '+f+' · palec 1 (przesuń rękę wyżej)'));}
 
 function fluteSVG(n,s){
@@ -294,6 +296,30 @@ var SONGS=[
  ['lulajże, lulaj,','G F F A A G','lu laj że lu – laj'],
  ['A Ty Go, Matulu,','E E E G F E','a Ty Go Ma tu lu'],
  ['w płaczu utulaj.','F D G F F E','w\u00a0pła czu u tu – laj']
+]},
+{title:'Przybieżeli do Betlejem',hint:'Niskie H z początku melodii jest poniżej najniższego dźwięku fletu, więc zastąpiłem je dźwiękiem D (nad C). Na gitarze zagrasz oryginał.',hintG:'Niskie H zagrasz na strunie A, próg 2.',phrases:[
+ ['Przybieżeli do Betlejem','C B0 C D E D E F','Przy bie że li do Be tle jem'],
+ ['pasterze,','G A G','pa ste rze'],
+ ['Grając skocznie Dzieciąteczku','C B0 C D E D E F','Gra jąc skocz nie Dzie ciąt ecz ku'],
+ ['na lirze.','G A G','na li rze'],
+ ['Chwała na wysokości,','C2 G G A G F E','Chwa ła na wy so ko ści'],
+ ['chwała na wysokości,','F F A G F E D','chwa ła na wy so ko ści'],
+ ['a pokój na ziemi!','E F G E D C','a po kój na zie mi']
+]},
+{title:'Dzisiaj w Betlejem',hint:'Melodia jest w tonacji G, żeby nie trzeba było dźwięków z bemolem. Wysokie E\' wymaga lekko uchylonego kciuka (½).',hintG:'Melodia jest w tonacji G.',phrases:[
+ ['Dzisiaj w Betlejem,','G G D G A','Dzi siaj w\u00a0Be tle jem'],
+ ['dzisiaj w Betlejem,','B B A B C2','dzi siaj w\u00a0Be tle jem'],
+ ['wesoła nowina,','D2 E2 D2 C2 B A','we so ła no wi na'],
+ ['Że Panna czysta,','G G D G A','Że Pan na czy sta'],
+ ['że Panna czysta,','B B A B C2','że Pan na czy sta'],
+ ['porodziła Syna.','D2 E2 D2 C2 B A','po ro dzi ła Sy na'],
+ ['Chrystus się rodzi,','D2 D2 C2 B A','Chry stus się ro dzi'],
+ ['nas oswobodzi,','G G D G B','nas o swo bo dzi'],
+ ['anieli grają,','D2 D2 C2 B A','a nie li gra ją'],
+ ['króle witają,','G G D G B','kró le wi ta ją'],
+ ['pasterze śpiewają,','D2 E2 D2 C2 B C2','pa ste rze śpie wa ją'],
+ ['bydlęta klękają,','D2 E2 D2 C2 B C2','by dlę ta klę ka ją'],
+ ['cuda, cuda ogłaszają.','D2 D2 E2 D2 C2 B A G','cu da cu da o gła sza ją']
 ]}
 ];
 var PH=[],NOTES=[],PI=[],curSong=0;
@@ -308,6 +334,7 @@ function setSong(k){
 function updHint(){
   document.title=(SONGS[curSong]?SONGS[curSong].title+' – ':'')+'nauka: '+INSTR[INST].name.toLowerCase();
   $('sh').textContent=INST==='gitara'?'Gitara brzmi dwie oktawy niżej niż flet, ale melodia jest ta sama. Wszystkie dźwięki zagrasz w pierwszej pozycji (progi 0–3).':(SONGS[curSong]&&SONGS[curSong].hint||'');
+  if(INST==='gitara'&&SONGS[curSong]&&SONGS[curSong].hintG)$('sh').textContent+=' '+SONGS[curSong].hintG;
 }
 function buildLegend(){
   var l='',i;
@@ -333,7 +360,7 @@ function applyInst(){
 function buildInsts(){
   var h='';for(var k in INSTR)h+='<button type="button" class="pill" role="radio" aria-checked="false" data-i="'+k+'">'+INSTR[k].name+'</button>';
   $('insts').innerHTML=h;
-  $('insts').onclick=function(e){var b=e.target.closest('.pill');if(b){INST=b.getAttribute('data-i');applyInst();goTo(idx);}};
+  $('insts').onclick=function(e){var b=e.target.closest('.pill');if(b){INST=b.getAttribute('data-i');applyInst();buildSong();goTo(idx);}};
 }
 function buildPicker(){
   var h='';SONGS.forEach(function(sg,i){h+='<button type="button" class="pill" role="radio" aria-checked="false" data-s="'+i+'">'+sg.title+'</button>';});
@@ -344,15 +371,15 @@ function buildPicker(){
 var idx=0,prev=null,armed=true,hold=0,miss=0,rel=0,res=[],lf=-1,ls=0,lg=0,la=true,af=-1;
 var $=function(i){return document.getElementById(i)};
 
-var YP={E:78,F:72,G:66,D:84,C:90,A:60,B:54,C2:48,D2:42,E2:36,F2:30};
+var YP={E:78,F:72,G:66,D:84,C:90,A:60,B:54,C2:48,D2:42,E2:36,F2:30,B0:96};
 function buildSong(){
   var h='';
   PH.forEach(function(p,pi){
     var ids=PI[pi],cnt=ids.length;
     h+='<div class="ph"><div class="pl">'+p[0]+'</div><div class="stf">';
     ids.forEach(function(k,i){
-      var n=NOTES[k].n,L=((i+0.5)*100/cnt).toFixed(2),y=YP[n],top=y-14;
-      if(n=='C')h+='<i class="ledger" style="left:'+L+'%"></i>';
+      var n=rn(NOTES[k].n),L=((i+0.5)*100/cnt).toFixed(2),y=YP[n],top=y-14;
+      if(n=='C'||n=='B0')h+='<i class="ledger" style="left:'+L+'%"></i>';
       h+='<div class="chip" data-k="'+k+'" data-n="'+n+'" role="button" tabindex="0" aria-label="'+dn(n)+', '+NOTES[k].s+'" style="left:'+L+'%;top:'+top+'px"><b>'+dn(n)+'</b><span class="sy" style="top:'+(112-top)+'px">'+NOTES[k].s+'</span></div>';
     });
     h+='</div></div>';
@@ -369,8 +396,8 @@ function render(doScroll){
   else{
     var n=NOTES[idx],c=sc();
     $('fl').innerHTML=fing(n.n,c);$('gd').textContent=INST==='gitara'?guitarDesc(n.n):'';
-    $('let').textContent=dn(n.n);$('syl').textContent=n.s;
-    if(idx+1<NOTES.length){$('nxl').textContent=dn(NOTES[idx+1].n);$('nxf').innerHTML=fing(NOTES[idx+1].n,c*(INST==='gitara'?0.55:0.4));}else{$('nxl').textContent='koniec';$('nxf').innerHTML='';}
+    $('let').textContent=dn(rn(n.n));$('syl').textContent=n.s;
+    if(idx+1<NOTES.length){$('nxl').textContent=dn(rn(NOTES[idx+1].n));$('nxf').innerHTML=fing(NOTES[idx+1].n,c*(INST==='gitara'?0.55:0.4));}else{$('nxl').textContent='koniec';$('nxf').innerHTML='';}
   }
   setSH();
   var cur=document.querySelector('.chip.c');
