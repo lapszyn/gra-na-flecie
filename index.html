@@ -205,13 +205,13 @@ var NAM=['kciuk (tył)','lewa wsk.','lewa śr.','lewa serd.','prawa wsk.','prawa
 var FING={C:'11111111',D:'11111110',E:'11111100',F:'11111011',G:'11110000',A:'11100000',B:'11000000',C2:'10100000',D2:'00100000',E2:'h1111100',F2:'h1111011'};
 var FREQ={C:523.25,D:587.33,E:659.26,F:698.46,G:783.99,A:880,B:987.77,C2:1046.5,D2:1174.66,E2:1318.51,F2:1396.91};
 var Y8=[8,25,38,51,76,89,102,115];
-function dn(n){return n.replace('2',"'");}
+function dn(n){return n.replace('2',"'").replace(/^B/,'H');}
 var INSTR={
  flet:{name:'Flet sopranowy',sub:'Flet sopranowy C: zagraj dźwięk, a melodia pójdzie dalej',fmin:380,fmax:1500,fft:2048,att:false,hold:120,stab:150,div:1},
- gitara:{name:'Gitara klasyczna',sub:'Gitara klasyczna (stroje E A D G B E): zagraj dźwięk, a melodia pójdzie dalej',fmin:95,fmax:520,fft:4096,att:true,hold:90,stab:120,div:4}
+ gitara:{name:'Gitara klasyczna',sub:'Gitara klasyczna (strój E A D G H E): zagraj dźwięk, a melodia pójdzie dalej',fmin:95,fmax:520,fft:4096,att:true,hold:90,stab:120,div:4}
 };
 var INST='flet';
-var GNAM=['E','A','D','G','B','E'],GOPEN=[40,45,50,55,59,64];
+var GNAM=['E','A','D','G','H','E'],GOPEN=[40,45,50,55,59,64];
 var BASEM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function wmidi(n){var m=/^([A-G])([#b])?(\d)?$/.exec(n);if(!m)return null;return 60+BASEM[m[1]]+(m[2]==='#'?1:(m[2]==='b'?-1:0))+(m[3]?12*(+m[3]-1):0);}
 function gmidi(n){var w=wmidi(n);return w===null?null:w-12;}
@@ -408,7 +408,7 @@ function rmsOf(buf){var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];return
 //YIN-END
 
 var ctx=null,an=null,buf=null,running=false,lastT=0;
-var NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var NN=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];
 function noteName(f){var m=Math.round(69+12*Math.log2(f/440));return NN[((m%12)+12)%12]+(Math.floor(m/12)-1);}
 var noise=0.003,calMs=0,calSum=0,calN=0,nb=null,hist=[],lastAtk=-1e9;
 function thr(){return Math.max(0.0025,noise*3)*Math.pow(0.6,(+$('sens').value)-5);}
